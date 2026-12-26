@@ -1,4 +1,4 @@
-﻿# Friends Computer Solutions - Zero-Disruption Diagnostic & Service-Safe Booster (PS 5.1+ Compatible)
+# Friends Computer Solutions - Zero-Disruption Diagnostic & Service-Safe Booster (PS 5.1+ Compatible)
 # Usage (1-line): irm "https://fcsolutions.in/fcs.ps1?t=$(Get-Random)" | iex
 # Optional switches when run locally:
 #   .\fcs.ps1 -SkipBoost           (Read-only full diagnostic + service audit)
@@ -957,7 +957,7 @@ if (-not $SkipBoost) {
         $ramBeforePct = [math]::Round((($totalRamKB - $ramBeforeKB) / $totalRamKB) * 100, 0)
     }
 
-    # Release only PowerShell's own managed garbage — never touch other running apps or working sets
+    # Release only PowerShell's own managed garbage - never touch other running apps or working sets
     [System.GC]::Collect()
     $ramActionNote = "Zero-Disruption Mode (All active apps, printer monitors & RAM left untouched)"
 
@@ -1340,7 +1340,7 @@ $spoolBadge = if ($spoolerHealthy) { Get-BadgeHtml -Level "GOOD" -Text "Print Sp
 $optSummary = if ($CleanOptionalJunk) {
     if ($cleanedOptionalNames.Count -gt 0) { "Opt-in disabled: " + ($cleanedOptionalNames -join ", ") } else { "Opt-in enabled; no optional bloat needed disabling." }
 } else {
-    "Read-only audit ($startupCount entries checked, 0 modified — all active apps preserved)."
+    "Read-only audit ($startupCount entries checked, 0 modified - all active apps preserved)."
 }
 
 $html = @"
@@ -1417,7 +1417,7 @@ $html = @"
       <tr><th>Battery Health</th><td>$(HtmlEncode $batText)</td></tr>
     </table>
 
-    <p class="footnote"><b>Top 5 Active Processes by RAM (Read-Only Snapshot — Never Killed):</b></p>
+    <p class="footnote"><b>Top 5 Active Processes by RAM (Read-Only Snapshot - Never Killed):</b></p>
     <table>
       <tr><th>Process</th><th style="width:12%">PID</th><th style="width:16%">Memory</th><th>Description</th></tr>
       $topProcsHtml
